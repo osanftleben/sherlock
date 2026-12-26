@@ -1,13 +1,104 @@
 <!doctype html>
 <html lang="de">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Sherlock Holmes in Berlin</title>
-  </head>
-  <body>
-    <canvas id="view"></canvas>
-    <div id="ui"></div>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sherlock Holmes: Das Berliner Heilmittel</title>
+  <link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./assets/index-Cz-1Z-Z5.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/kollision-DNJvih4Y.js">
+  <link rel="modulepreload" crossorigin href="./assets/schriftstueck-Br1LqkLu.js">
+  <link rel="modulepreload" crossorigin href="./assets/materialien-CZphJ6eC.js">
+  <link rel="modulepreload" crossorigin href="./assets/laufwerk-Dz09Z0Tq.js">
+  <link rel="modulepreload" crossorigin href="./assets/eigenschatten-CDDkDiG6.js">
+  <link rel="modulepreload" crossorigin href="./assets/versammlung-_KglceIB.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-B1bQlbUs.css">
+</head>
+<body>
+  <canvas id="bild"></canvas>
+  <div id="zielpunkt"></div>
+  <div id="hinweis"></div>
+  <div id="einweisung" role="status" hidden></div>
+  <div id="befund" hidden>
+    <span id="befundtext"></span>
+    <small id="vermerk">Im Notizbuch vermerkt</small>
+    <small id="abschriftwink" hidden>Klicken: Abschrift</small>
+  </div>
+  <article id="abschrift" aria-label="Abschrift" hidden></article>
+  <section id="gespraech" aria-label="Gespräch" hidden>
+    <div id="gespraechskasten">
+      <h2 id="sprecher"></h2>
+      <p id="zeile" aria-live="polite"></p>
+      <div id="zeilenfuss">
+        <small id="gespraechsvermerk">Im Notizbuch vermerkt</small>
+        <button id="ueberspringen">Überspringen</button>
+        <small>Klicken: weiter</small>
+      </div>
+      <div id="auswahl">
+        <div id="themen"></div>
+        <div id="gespraechsende">
+          <button id="vorlegen">Beweis vorlegen</button>
+          <button id="abschied">Gespräch beenden</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="notizbuch" aria-label="Notizbuch" hidden>
+    <h2>Notizbuch</h2>
+    <p id="buchkopf"></p>
+    <nav id="register"></nav>
+    <div id="buchseite"></div>
+    <p id="buchfuss" role="status"></p>
+    <button id="buchzurueck" hidden>Zurück zum Gespräch</button>
+  </section>
+  <section id="aufbruch" aria-label="Aufbruch" hidden>
+    <h2 id="aufbruchsprecher"></h2>
+    <p id="aufbruchtext"></p>
+    <div>
+      <button id="bleiben">Noch bleiben</button>
+      <button id="aufbrechen">Weiterfahren</button>
+    </div>
+  </section>
+  <section id="fahrt" aria-label="Fahrt durch Berlin" hidden>
+    <svg id="stadtplan" aria-hidden="true"></svg>
+    <h2 id="fahrtziel"></h2>
+    <p id="fahrtfuss" role="status"></p>
+  </section>
+  <section id="rahmen" aria-label="Schriftstück" hidden>
+    <article id="blatt"></article>
+    <div>
+      <button id="blattueberspringen">Überspringen</button>
+      <button id="blattweiter"></button>
+    </div>
+  </section>
+  <main id="menue">
+    <h1>Sherlock Holmes</h1>
+    <p class="untertitel">Das Berliner Heilmittel</p>
+    <button id="weiter" disabled>Wird geladen …</button>
+    <button id="neuerfall" hidden>Neuer Fall</button>
+    <button id="ton">Ton aus</button>
+    <p id="meldung" role="status"></p>
+    <p id="browserhinweis" hidden>Das Spiel ist für Firefox am PC gemacht. In anderen Browsern kann es ruckeln oder anders aussehen.</p>
+    <div id="regler">
+      <label for="maus">Mausempfindlichkeit</label><input id="maus" type="range" min="20" max="300" step="10"><output for="maus"></output>
+      <label for="lautstaerke">Lautstärke</label><input id="lautstaerke" type="range" min="0" max="100" step="5"><output for="lautstaerke"></output>
+      <label for="textgroesse">Textgröße</label><input id="textgroesse" type="range" min="80" max="150" step="10"><output for="textgroesse"></output>
+    </div>
+    <dl>
+      <dt>W A S D</dt><dd>Gehen</dd>
+      <dt>Umschalt</dt><dd>Laufen</dd>
+      <dt>C</dt><dd>Hocken</dd>
+      <dt>Leertaste</dt><dd>Springen</dd>
+      <dt>Linksklick</dt><dd>Untersuchen</dd>
+      <dt>Rechtsklick</dt><dd>Lupe ziehen, wegstecken</dd>
+      <dt>N</dt><dd>Notizbuch öffnen, schließen</dd>
+      <dt>F</dt><dd>Vollbild</dd>
+      <dt>Esc</dt><dd>Pause</dd>
+    </dl>
+    <footer id="angaben">
+      <p>Sherlock Holmes und Dr. Watson sind Schöpfungen von Arthur Conan Doyle. Schrift: Georgia von Matthew Carter, ersatzweise Times New Roman, jeweils vom eigenen Rechner.</p>
+      <p>Anbieter der Seite ist GitHub (GitHub Pages) und verarbeitet beim Aufruf die IP-Adresse. Spielstand und Einstellungen bleiben in diesem Browser; keine Cookies, keine Statistik.</p>
+    </footer>
+  </main>
+</body>
 </html>

@@ -1,1 +1,0 @@
-import{n as e}from"./versammlung-_KglceIB.js";var t=()=>new e({groesse:1.76,umfang:1.1,haut:0xd8ab92,haarfarbe:4861981,iris:6254426,breite:1.04,wangen:.7,alter:.4,haar:{stirn:.071,scheitel:.03},bart:{schnurrbart:1.1},arme:{links:`ruecken`},rock:{farbe:5916212,muster:.35},weste:{farbe:7035457},hose:{farbe:4273708},krawatte:{farbe:2898485}});export{t};
